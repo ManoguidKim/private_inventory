@@ -315,12 +315,12 @@
                         </li>
 
                         <li>
-                            <a href="#"
+                            <a href="{{ route('transaction.return.index') }}"
                                 class="flex items-center justify-between rounded-xl py-2 pl-11 pr-3 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-emerald-300">
                                 <span>Returns</span>
-                                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+                                <!-- <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                                     ongoing
-                                </span>
+                                </span> -->
                             </a>
                         </li>
                         <li>

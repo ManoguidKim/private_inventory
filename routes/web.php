@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Supplies\ItemController;
 use App\Http\Controllers\Supplies\StockIssuanceController;
+use App\Http\Controllers\Supplies\StockReturnController;
 use App\Http\Controllers\Supplies\SupplierController;
 use App\Http\Controllers\Supplies\SupplyCategoryController;
 use App\Http\Controllers\Supplies\WarehouseController;
@@ -29,6 +30,9 @@ Route::middleware([
     Route::get('supplies/warehouse/supply-item/transfer', [WarehouseController::class, 'warehouseTransfer'])->name('warehouse.supply.item.transfer');
     // Transaction Issuance
     Route::get('supplies/transaction/issuance', [StockIssuanceController::class, 'index'])->name('transaction.issuance.index');
+    // Transaction Return
+    Route::get('supplies/transaction/return', [StockReturnController::class, 'index'])->name('transaction.return.index');
+
     // Supply Category
     Route::get('supplies/categories', [SupplyCategoryController::class, 'index'])->name('supply-categories.index');
     // Supplier
