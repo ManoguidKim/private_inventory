@@ -1,0 +1,245 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class RoleAndPermissionSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // Reset cached roles and permissions
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+
+        // ── PERMISSIONS ────────────────────────────────────────────────
+
+        $permissions = [
+
+            // Warehouses
+            'warehouse.view',
+            'warehouse.create',
+            'warehouse.edit',
+            'warehouse.delete',
+
+            // Supply Categories
+            'supply_category.view',
+            'supply_category.create',
+            'supply_category.edit',
+            'supply_category.delete',
+
+            // Supply Items / Catalog
+            'supply_item.view',
+            'supply_item.create',
+            'supply_item.edit',
+            'supply_item.delete',
+
+            // Suppliers
+            'supplier.view',
+            'supplier.create',
+            'supplier.edit',
+            'supplier.delete',
+
+            // Stock Receipts
+            'receipt.view',
+            'receipt.create',
+            'receipt.edit',
+            'receipt.post',         // post/finalize a receipt → updates stock
+            'receipt.cancel',
+
+            // Stock Issuances
+            'issuance.view',
+            'issuance.view_any',
+            'issuance.create',
+            'issuance.approve',
+            'issuance.release',
+            'issuance.cancel',
+            'issuance.delete',
+
+            // Stock Returns
+            'return.view',
+            'return.create',
+            'return.post',
+
+            // Warehouse Transfers
+            'transfer.view',
+            'transfer.create',
+            'transfer.approve',
+            'transfer.complete',
+            'transfer.cancel',
+            'transfer.view_any',
+            'transfer.delete',
+
+            // Stock Adjustments
+            'adjustment.view',
+            'adjustment.create',
+            'adjustment.approve',
+
+            // Reports & Audit Trail
+            'report.view',
+            'transaction.view',     // view full ledger
+
+            // User Management
+            'user.view',
+            'user.create',
+            'user.edit',
+            'user.delete',
+            'role.manage',
+        ];
+
+        foreach ($permissions as $permission) {
+            Permission::firstOrCreate(['name' => $permission]);
+            $this->command->info("✔ Permission created: {$permission}");
+        }
+
+        // ── ROLES & PERMISSION ASSIGNMENT ──────────────────────────────
+
+        // ── 1. Super Admin ──────────────────────────────
+        // Full access to everything
+        $superAdmin = Role::firstOrCreate(['name' => 'superadmin']);
+        $superAdmin->syncPermissions(Permission::all());
+
+        // ── 2. Admin ────────────────────────────────────
+        // All inventory ops, cannot manage roles
+        $admin = Role::firstOrCreate(['name' => 'admin']);
+        $admin->syncPermissions([
+            'warehouse.view',
+            'warehouse.edit',
+            'supply_item.view',
+            'supply_category.view',
+            'supplier.view',
+            'receipt.view',
+            'receipt.create',
+            'receipt.edit',
+            'receipt.post',
+            'receipt.cancel',
+            'issuance.view',
+            'issuance.view_any',
+            'issuance.create',
+            'issuance.approve',
+            'issuance.release',
+            'issuance.cancel',
+            'issuance.delete',
+            'return.view',
+            'return.create',
+            'return.post',
+            'transfer.view',
+            'transfer.create',
+            'transfer.approve',
+            'transfer.complete',
+            'transfer.cancel',
+            'adjustment.view',
+            'adjustment.create',
+            'adjustment.approve',
+            'report.view',
+            'transaction.view',
+            'user.view',
+            'user.create',
+            'user.edit',
+        ]);
+
+        // ── 3. Supply Officer ────────────────────────────
+        // Manages receipts, approves and releases issuances
+        $supplyOfficer = Role::firstOrCreate(['name' => 'supply_officer']);
+        $supplyOfficer->syncPermissions([
+            'warehouse.view',
+            'supply_item.view',
+            'supply_item.create',
+            'supply_item.edit',
+            'supplier.view',
+            'supplier.create',
+            'supplier.edit',
+            'receipt.view',
+            'receipt.create',
+            'receipt.edit',
+            'receipt.post',
+            'receipt.cancel',
+            'issuance.view',
+            'issuance.view_any',
+            'issuance.create',
+            'issuance.approve',
+            'issuance.release',
+            'issuance.cancel',
+            'issuance.delete',
+            'return.view',
+            'return.create',
+            'return.post',
+            'transfer.view',
+            'transfer.create',
+            'transfer.approve',
+            'transfer.complete',
+            'adjustment.view',
+            'adjustment.create',
+            'report.view',
+            'transaction.view',
+        ]);
+
+        // ── 4. Custodian ─────────────────────────────────
+        // Manages stock in their assigned warehouse only
+        $custodian = Role::firstOrCreate(['name' => 'custodian']);
+        $custodian->syncPermissions([
+            'warehouse.view',
+            'supply_item.view',
+            'supplier.view',
+            'receipt.view',
+            'receipt.create',
+            'receipt.edit',
+            'receipt.post',
+
+            'issuance.view',
+            'issuance.create',
+            'issuance.approve',
+            'issuance.release',
+
+            'return.view',
+            'return.create',
+            'return.post',
+            'transfer.view',
+            'transfer.create',
+            'adjustment.view',
+            'report.view',
+            'transaction.view',
+        ]);
+
+        // ── 5. Issuing Officer ────────────────────────────
+        // Creates and releases issuances only
+        $issuingOfficer = Role::firstOrCreate(['name' => 'issuing_officer']);
+        $issuingOfficer->syncPermissions([
+            'warehouse.view',
+            'supply_item.view',
+
+            'issuance.view',
+            'issuance.release',
+            'issuance.delete',
+
+            'return.view',
+            'return.create',
+            'return.post',
+            'report.view',
+            'transaction.view',
+        ]);
+
+        // ── 6. Viewer ─────────────────────────────────────
+        // Read-only across all modules
+        $viewer = Role::firstOrCreate(['name' => 'viewer']);
+        $viewer->syncPermissions([
+            'warehouse.view',
+            'supply_item.view',
+            'supplier.view',
+            'receipt.view',
+            'issuance.view',
+            'return.view',
+            'transfer.view',
+            'adjustment.view',
+            'report.view',
+            'transaction.view',
+        ]);
+
+        $this->command->info('✔ Roles and permissions seeded.');
+    }
+}
