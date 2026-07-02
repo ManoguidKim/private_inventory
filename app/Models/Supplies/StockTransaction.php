@@ -2,6 +2,7 @@
 
 namespace App\Models\Supplies;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -20,6 +21,26 @@ class StockTransaction extends Model
         'remarks',
         'transacted_at',
     ];
+
+    public function warehouse()
+    {
+        return $this->belongsTo(Warehouse::class);
+    }
+
+    public function supplyItem()
+    {
+        return $this->belongsTo(SupplyItem::class);
+    }
+
+    public function performedBy()
+    {
+        return $this->belongsTo(User::class, 'performed_by');
+    }
+
+    public function reference()
+    {
+        return $this->morphTo();
+    }
 
     protected static function booted(): void
     {

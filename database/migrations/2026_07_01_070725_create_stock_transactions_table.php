@@ -23,8 +23,7 @@ return new class extends Migration
                 'return',           // returned to warehouse
                 'transfer_in',      // received from another warehouse
                 'transfer_out',     // sent to another warehouse
-                'adjustment_in',    // manual positive correction
-                'adjustment_out',   // manual negative correction
+                'adjustment',    // manual positive correction
                 'write_off',        // condemned/destroyed stock
             ]);
             $table->integer('quantity');                             // positive = in, negative = out

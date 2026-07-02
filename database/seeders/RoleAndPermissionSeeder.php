@@ -77,13 +77,24 @@ class RoleAndPermissionSeeder extends Seeder
             'transfer.delete',
 
             // Stock Adjustments
-            'adjustment.view',
-            'adjustment.create',
-            'adjustment.approve',
+            'stock_adjustment.view',
+            'stock_adjustment.view_any',
+            'stock_adjustment.create',
+            'stock_adjustment.approve',
+            'stock_adjustment.reject',
+            'stock_adjustment.delete',
 
             // Reports & Audit Trail
             'report.view',
             'transaction.view',     // view full ledger
+
+            // Stock Card
+            'stock_card.view',
+            'stock_card.view_any',
+
+            // Analytics
+            'analytics.view',
+            'analytics.view_any',
 
             // User Management
             'user.view',
@@ -135,14 +146,19 @@ class RoleAndPermissionSeeder extends Seeder
             'transfer.approve',
             'transfer.complete',
             'transfer.cancel',
-            'adjustment.view',
-            'adjustment.create',
-            'adjustment.approve',
+            'stock_adjustment.view',
+            'stock_adjustment.create',
+            'stock_adjustment.approve',
             'report.view',
             'transaction.view',
             'user.view',
             'user.create',
             'user.edit',
+
+            'stock_card.view',
+
+            // Analytics
+            'analytics.view',
         ]);
 
         // ── 3. Supply Officer ────────────────────────────
@@ -176,8 +192,8 @@ class RoleAndPermissionSeeder extends Seeder
             'transfer.create',
             'transfer.approve',
             'transfer.complete',
-            'adjustment.view',
-            'adjustment.create',
+            'stock_adjustment.view',
+            'stock_adjustment.create',
             'report.view',
             'transaction.view',
         ]);
@@ -206,7 +222,7 @@ class RoleAndPermissionSeeder extends Seeder
 
             'transfer.view',
             'transfer.create',
-            'adjustment.view',
+            'stock_adjustment.view',
             'report.view',
             'transaction.view',
         ]);
@@ -241,7 +257,7 @@ class RoleAndPermissionSeeder extends Seeder
             'issuance.view',
             'stock_return.view',
             'transfer.view',
-            'adjustment.view',
+            'stock_adjustment.view',
             'report.view',
             'transaction.view',
         ]);

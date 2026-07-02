@@ -335,7 +335,7 @@
     <div wire:click.self="closeModal"
         class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/60 p-4">
 
-        <div class="w-full max-w-4xl rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
+        <div class="w-full max-w-7xl rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
             <div class="flex items-center justify-between border-b border-slate-200 p-5 dark:border-slate-800">
                 <div>
                     <h3 class="text-lg font-bold text-slate-900 dark:text-white">

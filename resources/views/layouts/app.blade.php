@@ -191,7 +191,7 @@
                 </li>
 
                 <li>
-                    <a href="#"
+                    <a href="{{ route('dashboard') }}"
                         class="group flex items-center rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50">
                         <svg class="h-5 w-5 text-emerald-600 dark:text-emerald-300" fill="currentColor" viewBox="0 0 22 21">
                             <path d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
@@ -296,6 +296,13 @@
 
                     <ul id="stock-dropdown" class="hidden space-y-1 py-2">
                         <li>
+                            <a href="{{ route('transaction.adjustment.index') }}"
+                                class="flex items-center rounded-xl py-2 pl-11 pr-3 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-emerald-300">
+                                Adjustment
+                            </a>
+                        </li>
+
+                        <li>
                             <a href="#"
                                 class="flex items-center justify-between rounded-xl py-2 pl-11 pr-3 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-emerald-300">
                                 <span>Stock Receiving</span>
@@ -395,7 +402,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="#"
+                            <a href="{{ route('report.stock-card') }}"
                                 class="flex items-center rounded-xl py-2 pl-11 pr-3 text-sm text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-emerald-300">
                                 Stock Card
                             </a>
@@ -415,11 +422,14 @@
                     </ul>
                 </li>
 
+
+                @canAny(['user.view', 'role.manage'])
                 {{-- ADMINISTRATION --}}
                 <li class="px-2 pt-5 text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                     Administration
                 </li>
 
+                @can('role.manage')
                 <a href="{{ route('role.index') }}"
                     class="group flex items-center rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-emerald-300">
 
@@ -431,6 +441,7 @@
 
                     <span class="ms-3">Roles</span>
                 </a>
+                @endcan
 
                 <li>
                     <a href="{{ route('user.index') }}"
@@ -450,13 +461,12 @@
                         <svg class="h-5 w-5 text-slate-500 transition group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400"
                             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.658.844.1.046.199.095.296.148.326.177.72.177 1.045-.001l1.12-.612a1.125 1.125 0 011.37.258l1.833 1.833c.389.389.5.984.258 1.37l-.612 1.12c-.178.325-.178.719-.001 1.045.053.097.102.196.148.296.158.345.47.595.844.658l1.281.213c.542.09.94.56.94 1.11v2.593c0 .55-.398 1.02-.94 1.11l-1.281.213a1.125 1.125 0 00-.844.658 6.39 6.39 0 01-.148.296c-.177.326-.177.72.001 1.045l.612 1.12a1.125 1.125 0 01-.258 1.37l-1.833 1.833a1.125 1.125 0 01-1.37.258l-1.12-.612a1.125 1.125 0 00-1.045-.001 6.39 6.39 0 01-.296.148c-.345.158-.595.47-.658.844l-.213 1.281c-.09.542-.56.94-1.11.94h-2.593c-.55 0-1.02-.398-1.11-.94l-.213-1.281a1.125 1.125 0 00-.658-.844 6.39 6.39 0 01-.296-.148 1.125 1.125 0 00-1.045.001l-1.12.612a1.125 1.125 0 01-1.37-.258L3.06 18.87a1.125 1.125 0 01-.258-1.37l.612-1.12c.178-.325.178-.719.001-1.045a6.39 6.39 0 01-.148-.296 1.125 1.125 0 00-.844-.658l-1.281-.213a1.125 1.125 0 01-.94-1.11v-2.593c0-.55.398-1.02.94-1.11l1.281-.213c.374-.063.686-.313.844-.658.046-.1.095-.199.148-.296.177-.326.177-.72-.001-1.045l-.612-1.12a1.125 1.125 0 01.258-1.37L4.893 4.08a1.125 1.125 0 011.37-.258l1.12.612c.325.178.719.178 1.045.001.097-.053.196-.102.296-.148.345-.158.595-.47.658-.844l.213-1.281Z" />
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0Z" />
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <span class="ms-3">Settings</span>
+                        <span class="ms-3">Activity</span>
                     </a>
                 </li>
+                @endcanAny
             </ul>
 
             {{-- Bottom status --}}

@@ -149,6 +149,7 @@
 
                         {{-- New Category Button --}}
                         <button wire:click="openCreateModal"
+                            @disabled(!auth()->user()->can('supply_category.create'))
                             wire:loading.attr="disabled"
                             type="button"
                             class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-70 dark:focus:ring-emerald-800">
@@ -255,6 +256,7 @@
 
                                     {{-- Edit --}}
                                     <button wire:click="openEditModal({{ $category->id }})"
+                                        @disabled(!auth()->user()->can('supply_category.edit'))
                                         wire:loading.attr="disabled"
                                         wire:target="openEditModal({{ $category->id }})"
                                         type="button"
@@ -268,6 +270,7 @@
 
                                     {{-- Toggle Status --}}
                                     <button wire:click="toggleStatus({{ $category->id }})"
+                                        @disabled(!auth()->user()->can('supply_category.edit'))
                                         wire:loading.attr="disabled"
                                         wire:target="toggleStatus({{ $category->id }})"
                                         type="button"
@@ -281,6 +284,7 @@
 
                                     {{-- Delete --}}
                                     <button wire:click="delete({{ $category->id }})"
+                                        @disabled(!auth()->user()->can('supply_category.delete'))
                                         wire:confirm="Are you sure you want to delete this category?"
                                         wire:loading.attr="disabled"
                                         wire:target="delete({{ $category->id }})"
@@ -330,7 +334,7 @@
     <div wire:click.self="closeModal"
         class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-slate-900/60 p-4">
 
-        <div class="relative w-full max-w-2xl">
+        <div class="relative w-full max-w-7xl">
             <div class="relative rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
 
                 <div class="flex items-center justify-between rounded-t-2xl border-b border-slate-200 p-5 dark:border-slate-800">
